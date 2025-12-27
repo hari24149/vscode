@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web VS Code — Monaco Editor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="dark">
+  <div id="app" class="layout">
+    <div class="activity-bar"></div>
+    <aside class="sidebar"></aside>
+    <div class="sidebar-resizer" title="Drag to resize sidebar"></div>
+
+    <div class="topbar">
+      <button id="hamburger" aria-label="Toggle files" title="Files" style="display:none">☰</button>
+      <div class="tabs"></div>
+      <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+        <input id="filename" placeholder="filename.js" style="width:160px" />
+        <select id="language" style="width:140px"></select>
+        <button id="loadBtn">Load</button>
+        <button id="saveBtn">Save</button>
+        <button id="runBtn">Run</button>
+        <button id="editor-select" title="Select All">Select</button>
+        <button id="editor-copy" title="Copy">Copy</button>
+        <button id="editor-paste" title="Paste">Paste</button>
+        <input id="cmdInput" placeholder="shell command (e.g. ls -la)" style="width:260px" />
+        <button id="cmdRun">Run Cmd</button>
+      </div>
+    </div>
+
+    <section class="editor-wrap">
+      <div id="editor" class="editor"></div>
+    </section>
+    
+    <div class="resizer" title="Drag to resize terminal"></div>
+
+    <div id="terminal" class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-title">Terminal</div>
+        <div class="terminal-actions">
+          <button id="term-clear" title="Clear">Clear</button>
+          <button id="term-max" title="Maximize">Max</button>
+        </div>
+      </div>
+      <div class="terminal-output" tabindex="0">
+        <div class="terminal-lines">
+          <pre id="output"></pre>
+          <div id="term-input-line"><span class="prompt">hari@hari:~/Desktop/vscode$ </span><span id="term-typed"></span><span class="term-cursor"> </span></div>
+        </div>
+      </div>
+      <div class="terminal-controls">
+        <button id="openShell">Open Shell</button>
+        <button id="closeShell">Close Shell</button>
+      </div>
+    </div>
+
+    <div class="statusbar"><div id="status-left">Ready</div><div id="status-right"></div></div>
+  </div>
+
+  <script>
+    // Monaco loader config
+    window.require = { paths: { 'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.36.1/min/vs' } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.36.1/min/vs/loader.js"></script>
+  <script src="/app.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</body>
+</html>
