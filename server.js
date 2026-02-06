@@ -100,6 +100,29 @@ function runFile(filepath) {
   });
 }
 
+
+
+
+// Preview route (for iframe browser preview)
+app.get('/preview', (req, res) => {
+  const name = safeName(req.query.filename);
+  if (!name) return res.status(400).send('Invalid filename');
+
+  const p = path.join(WORKSPACE, name);
+  if (!fs.existsSync(p)) return res.status(404).send('File not found');
+
+  // Only allow preview of safe text/web files
+  const ext = path.extname(name).toLowerCase();
+  const previewable = ['.html', '.htm', '.css', '.js', '.md', '.txt'];
+
+  if (!previewable.includes(ext)) {
+    return res.status(400).send('Preview not supported for this file type');
+  }
+
+  res.sendFile(p);
+});
+
+
 app.post('/run', async (req, res) => {
   const name = safeName((req.body && req.body.filename) || '');
   if (!name) return res.status(400).json({ message: 'Invalid filename' });

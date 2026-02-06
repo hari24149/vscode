@@ -548,5 +548,42 @@ window.addEventListener('DOMContentLoaded', () => {
       openFile('example.js');
     })();
 
+    const previewBtn = document.getElementById("previewBtn");
+const previewFrame = document.getElementById("previewFrame");
+
+let previewLoaded = false;
+
+if (previewBtn) {
+  previewBtn.addEventListener("click", () => {
+
+    const model = editor.getModel();
+    const file = openFiles.find(x => x.model === model);
+
+    if (!file) {
+      alert("Open an HTML file first");
+      return;
+    }
+
+    if (!file.name.endsWith(".html")) {
+      alert("Preview works only for HTML files");
+      return;
+    }
+
+    // show preview frame
+    previewFrame.style.display = "block";
+
+    // load or refresh preview
+    previewFrame.src = "/preview?filename=" + encodeURIComponent(file.name) + "&t=" + Date.now();
+
+    // change button text after first load
+    if (!previewLoaded) {
+      previewBtn.textContent = "Refresh Preview";
+      previewLoaded = true;
+    }
+  });
+}
+
+
+
   });
 });
